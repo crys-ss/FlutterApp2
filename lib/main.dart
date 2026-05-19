@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'students_page.dart';
 import 'components.dart';
 import 'theme.dart';
+
 void main() {
   runApp(const MyApp());
 }
@@ -31,8 +33,10 @@ class MyApp extends StatelessWidget {
         // tested with just a hot reload.
         colorScheme: MaterialTheme.lightScheme(),
       ),
-      darkTheme: ThemeData(colorScheme: MaterialTheme.darkScheme(),
-      useMaterial3: true),
+      darkTheme: ThemeData(
+        colorScheme: MaterialTheme.darkScheme(),
+        useMaterial3: true,
+      ),
       home: const MyHomePage(title: 'Flutter Demo Home Page'),
     );
   }
@@ -94,40 +98,50 @@ class _MyHomePageState extends State<MyHomePage> {
         // the App.build method, and use it to set our appbar title.
         title: Text(widget.title),
       ),
-     
-      drawer: Drawer(
-       child: SafeArea(
-         child: ListView(
-           padding: EdgeInsets.zero,
-           children: [
-             DrawerHeader(
-               decoration: BoxDecoration(
-                 color: Theme.of(context).colorScheme.primaryContainer,
-               ),
-               child: Align(
-                 alignment: Alignment.bottomLeft,
-                 child: Text(
-                   'Menu',
-                   style: Theme.of(context).textTheme.headlineSmall,
-                 ),
-               ),
-             ),
-             ListTile(
-               leading: const Icon(Icons.pages),
-               title: const Text('Componentes'),
-               onTap: () {
-                 Navigator.pop(context); // fecha o drawer
-                 Navigator.push(
-                   context,
-                   MaterialPageRoute(builder: (_) => const ComponentsPage()),
-                 );
-               },
-             ),
-           ],
-         ),
-       ),
-     ),
 
+      drawer: Drawer(
+        child: SafeArea(
+          child: ListView(
+            padding: EdgeInsets.zero,
+            children: [
+              DrawerHeader(
+                decoration: BoxDecoration(
+                  color: Theme.of(context).colorScheme.primaryContainer,
+                ),
+                child: Align(
+                  alignment: Alignment.bottomLeft,
+                  child: Text(
+                    'Menu',
+                    style: Theme.of(context).textTheme.headlineSmall,
+                  ),
+                ),
+              ),
+              ListTile(
+                leading: const Icon(Icons.pages),
+                title: const Text('Componentes'),
+                onTap: () {
+                  Navigator.pop(context); // fecha o drawer
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (_) => const ComponentsPage()),
+                  );
+                },
+              ),
+              ListTile(
+                leading: const Icon(Icons.person),
+                title: const Text('Alunos'),
+                onTap: () {
+                  Navigator.pop(context);
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (_) => const StudentsPage()),
+                  );
+                },
+              ),
+            ],
+          ),
+        ),
+      ),
 
       body: Center(
         // Center is a layout widget. It takes a single child and positions it
